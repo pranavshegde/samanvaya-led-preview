@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Samanvaya LED preview</title>
+<meta property="og:title" content="Samanvaya: LED wall preview"><meta property="og:description" content="Animated LED backdrops for the Vistas Montessori Annual Day, 3 December 2026">
+<meta property="og:image" content="p/full-00-welcome.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0f14;--card:#151922;--ink:#eef1f6;--mute:#9aa3b2;--gold:#E8A317}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(1200px 500px at 50% -10%,#1d2333,var(--bg));color:var(--ink);font-family:Inter,-apple-system,Helvetica,Arial,sans-serif}
+header{padding:28px 16px 8px;text-align:center}
+h1{font-family:Cinzel,serif;font-weight:800;letter-spacing:.06em;font-size:clamp(26px,5vw,44px);margin:0;color:#fff}
+h1 span{color:var(--gold)}
+.sub{color:var(--mute);margin:8px 0 0;font-size:15px}
+.bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0 6px}
+.bar button{background:#1c2130;color:var(--ink);border:1px solid #2d3446;border-radius:999px;padding:9px 16px;font:600 14px Inter,sans-serif;cursor:pointer}
+.bar button.on{background:var(--gold);border-color:var(--gold);color:#1a1205}
+.note{color:var(--mute);font-size:13px;text-align:center;margin:4px 16px 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:18px;padding:0 16px 40px;max-width:1500px;margin:0 auto}
+figure{margin:0;background:var(--card);border:1px solid #232a3a;border-radius:12px;overflow:hidden;cursor:zoom-in}
+video{width:100%;display:block;background:#000}
+figcaption{padding:10px 14px;font-size:14px;display:flex;justify-content:space-between;color:var(--ink)}
+figcaption b{color:var(--gold);font-weight:600;margin-right:8px}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out;padding:16px}
+#lb video{max-width:100%;max-height:100%;width:auto}
+footer{color:#6b7385;font-size:12px;text-align:center;padding:0 16px 30px}
+</style></head><body>
+<header><h1>SAMANVAYA <span>&middot;</span> LED wall</h1>
+<p class="sub">Vistas Montessori Annual Day &amp; Graduation Ceremony &middot; Thursday, 3 December 2026</p>
+<div class="bar"><button id="bFull" class="on" onclick="show('full')">Full stage (pillars + main screen)</button><button id="bMain" onclick="show('main')">Main screen only</button></div>
+<p class="note">Every screen is animated and loops seamlessly every 20 seconds. Tap any screen to see it large.</p></header>
+<div class="grid" id="g"></div>
+<div id="lb" onclick="closeLb()"><video id="lbv" muted loop playsinline autoplay></video></div>
+<footer>Main screen 984 x 656 px (12 x 8 ft) &middot; side pillars 164 x 656 px (2 x 8 ft)</footer>
+<script>
+const N=[["00-welcome", "00 Welcome"], ["01-goa", "01 Goa"], ["02-kashmir", "02 Kashmir"], ["03-punjab", "03 Punjab"], ["04-north-east-bengal-assam", "04 North-East (Bengal & Assam)"], ["05-gujarat-rajasthan", "05 Gujarat & Rajasthan"], ["06-tamil-nadu-kerala", "06 Tamil Nadu & Kerala"], ["07-andhra-pradesh-telangana", "07 Andhra Pradesh & Telangana"], ["08-karnataka", "08 Karnataka"], ["09-grand-finale", "09 Grand Finale"], ["10-graduation-ceremony", "10 Graduation Ceremony"], ["11-thank-you", "11 Thank You"]];
+let mode='full';
+function show(m){mode=m;document.getElementById('bFull').classList.toggle('on',m==='full');document.getElementById('bMain').classList.toggle('on',m==='main');
+ const g=document.getElementById('g');g.innerHTML='';
+ N.forEach(([s,n])=>{const num=n.slice(0,2),title=n.slice(3);
+  g.insertAdjacentHTML('beforeend',`<figure onclick="openLb('${s}')"><video src="v/${m}/${s}.mp4" poster="p/${m}-${s}.jpg" muted loop playsinline autoplay preload="metadata"></video><figcaption><span><b>${num}</b>${title}</span></figcaption></figure>`);});}
+function openLb(s){const v=document.getElementById('lbv');v.poster=`p/${mode}-${s}.jpg`;v.src=`v/${mode}/${s}.mp4`;document.getElementById('lb').style.display='flex';v.play();}
+function closeLb(){const v=document.getElementById('lbv');v.pause();v.removeAttribute('src');v.load();document.getElementById('lb').style.display='none';}
+show('full');
+</script></body></html>
